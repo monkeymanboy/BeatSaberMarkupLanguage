@@ -29,12 +29,6 @@ namespace BeatSaberMarkupLanguage.GameplaySetup
         [UIComponent("new-tab-selector")]
         private TabSelector tabSelector;
 
-        [UIComponent("vanilla-tab")]
-        private Transform vanillaTab;
-
-        [UIComponent("mods-tab")]
-        private Transform modsTab;
-
         [UIComponent("list-modal")]
         private ModalView listModal;
 
@@ -129,14 +123,12 @@ namespace BeatSaberMarkupLanguage.GameplaySetup
             QueueRefreshView();
 
             gameplaySetupViewController.didActivateEvent += GameplaySetupDidActivate;
-            gameplaySetupViewController.didDeactivateEvent += GameplaySetupDidDeactivate;
         }
 
         /// <inheritdoc />
         public void Dispose()
         {
             gameplaySetupViewController.didActivateEvent -= GameplaySetupDidActivate;
-            gameplaySetupViewController.didDeactivateEvent -= GameplaySetupDidDeactivate;
         }
 
         private void QueueRefreshView()
@@ -203,13 +195,7 @@ namespace BeatSaberMarkupLanguage.GameplaySetup
         private void GameplaySetupDidActivate(bool firstActivation, bool addedToHierarchy, bool screenSystemEnabling)
         {
             UpdateTabsVisibility();
-        }
-
-        private void GameplaySetupDidDeactivate(bool removedFromHierarchy, bool screenSystemDisabling)
-        {
-            tabSelector.TextSegmentedControl.SelectCellWithNumber(0);
-            vanillaTab.gameObject.SetActive(true);
-            modsTab.gameObject.SetActive(false);
+            tabSelector.TextSegmentedControl.SelectCellAt(0);
         }
 
         private void ClickedOffModal()
