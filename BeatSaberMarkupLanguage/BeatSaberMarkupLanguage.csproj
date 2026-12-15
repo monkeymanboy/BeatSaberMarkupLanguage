@@ -6,6 +6,7 @@
     <AssemblyName>BSML</AssemblyName>
     <RootNamespace>BeatSaberMarkupLanguage</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <LangVersion>12</LangVersion>
   </PropertyGroup>
   
   <PropertyGroup>
@@ -37,131 +38,49 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Reference Include="BeatSaber.GameSettings">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="0Harmony">
-      <HintPath>$(BeatSaberDir)\Libs\0Harmony.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="BeatSaber.Init">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="BeatSaber.ViewSystem">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="BGLib.AppFlow">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="BGLib.Polyglot">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="BGLib.UnityExtension">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="GameInit">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="GameplayCore">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="HMLib">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="HMUI">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="Interactable">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Main">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="Menu.ColorSettings">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="Menu.CommonLib">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="MenuSystem">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Newtonsoft.Json">
-      <HintPath>$(BeatSaberDir)\Libs\Newtonsoft.Json.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="SegmentedControl">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="System.Drawing" />
-    <Reference Include="Unity.TextMeshPro">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="UnityEngine">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="UnityEngine.AssetBundleModule">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.CoreModule">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.ImageConversionModule">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.InputLegacyModule">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="UnityEngine.PhysicsModule">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.TextCoreFontEngineModule">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.TextRenderingModule">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.UI">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="UnityEngine.UIModule">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="UnityEngine.UnityWebRequestModule">
-      <Private>False</Private>
-    </Reference>
-    <Reference Include="Unity.Addressables">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="Unity.ResourceManager">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="VRUI">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="Zenject">
-      <Private>False</Private>
-      <Publicize>True</Publicize>
-    </Reference>
-    <Reference Include="Zenject-usage">
-      <Private>False</Private>
-    </Reference>
+    <Reference Include="BeatSaber.GameSettings" />
+    <Reference Include="0Harmony" />
+    <Reference Include="BeatSaber.Init" />
+    <Reference Include="BeatSaber.ViewSystem" Publicize="True" />
+    <Reference Include="BGLib.AppFlow" />
+    <Reference Include="BGLib.Polyglot" Publicize="True" />
+    <Reference Include="BGLib.UnityExtension" />
+    <Reference Include="GameInit" />
+    <Reference Include="GameplayCore" />
+    <Reference Include="HMLib" />
+    <Reference Include="HMUI" Publicize="True" />
+    <Reference Include="IPA.Loader" />
+    <Reference Include="Main" Publicize="True" />
+    <Reference Include="Menu.ColorSettings" Publicize="True" />
+    <Reference Include="Menu.CommonLib" />
+    <Reference Include="MenuSystem" />
+    <Reference Include="Newtonsoft.Json" />
+    <Reference Include="SegmentedControl" />
+    <Reference Include="Unity.TextMeshPro" Publicize="True" />
+    <Reference Include="UnityEngine" Publicize="True" />
+    <Reference Include="UnityEngine.AssetBundleModule" />
+    <Reference Include="UnityEngine.CoreModule" />
+    <Reference Include="UnityEngine.ImageConversionModule" />
+    <Reference Include="UnityEngine.InputLegacyModule" Publicize="True" />
+    <Reference Include="UnityEngine.PhysicsModule" />
+    <Reference Include="UnityEngine.TextCoreFontEngineModule" />
+    <Reference Include="UnityEngine.TextRenderingModule" />
+    <Reference Include="UnityEngine.UI" Publicize="True" />
+    <Reference Include="UnityEngine.UIModule" />
+    <Reference Include="UnityEngine.UnityWebRequestModule" />
+    <Reference Include="Unity.Addressables" Publicize="True" />
+    <Reference Include="Unity.ResourceManager" Publicize="True" />
+    <Reference Include="VRUI" Publicize="True" />
+    <Reference Include="Zenject" Publicize="True" />
+    <Reference Include="Zenject-usage" />
   </ItemGroup>
 
   <ItemGroup>
     <None Include=".editorconfig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AdditionalFiles Include="stylecop.json" />
   </ItemGroup>
 
   <ItemGroup>
@@ -181,6 +100,22 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.CodeStyle" Version="4.10.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.Unity.Analyzers" Version="1.19.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="nicoco007.BeatSaberModdingTools.Tasks" Version="0.2.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="StyleCop.Analyzers" Version="1.2.0-beta.556">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="YamlDotNet" Version="15.1.2" Condition="'$(Configuration)' == 'Debug'" />
   </ItemGroup>
 
@@ -190,4 +125,10 @@
       <OutputItemType>Analyzer</OutputItemType>
     </ProjectReference>
   </ItemGroup>
+
+  <Target Name="SetArtifactName" AfterTargets="ApplyBuildMetadata">
+    <PropertyGroup>
+      <ArtifactName>$(PackageId)-v$(Version)-$(Configuration.ToUpper())</ArtifactName>
+    </PropertyGroup>
+  </Target>
 </Project>

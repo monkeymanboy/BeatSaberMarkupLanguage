@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="LICENSE" />
+    <File Path="NuGet.Config" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="BeatSaberMarkupLanguage.Analyzers/BeatSaberMarkupLanguage.Analyzers.csproj" />
+  <Project Path="BeatSaberMarkupLanguage/BeatSaberMarkupLanguage.csproj" />
+</Solution>
