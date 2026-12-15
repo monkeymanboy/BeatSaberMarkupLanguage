@@ -214,9 +214,8 @@ namespace BeatSaberMarkupLanguage
         /// Create <see cref="TMP_FontAsset"/>s for each font passed in <paramref name="fontNames"/> and their system fallbacks.
         /// </summary>
         /// <param name="fontNames">The font names.</param>
-        /// <param name="monochrome">Use the <see cref="TMPFontCreationArgs.MonochromeRenderMode"/> rather than the <see cref="TMPFontCreationArgs.RenderMode"/>.</param>
         /// <returns>A list of <see cref="TMP_FontAsset"/>s containing all the fonts specified by <paramref name="fontNames"/> and their system fallbacks.</returns>
-        internal static List<TMP_FontAsset> CreateFallbackFonts(TMPFontCreationArgs[] fontNames, bool monochrome)
+        internal static List<TMP_FontAsset> CreateFallbackFonts(TMPFontCreationArgs[] fontNames)
         {
             List<TMP_FontAsset> fontAssets = new(fontNames.Length);
 
@@ -228,7 +227,7 @@ namespace BeatSaberMarkupLanguage
                     continue;
                 }
 
-                GlyphRenderMode renderMode = monochrome ? config.MonochromeRenderMode : config.RenderMode;
+                GlyphRenderMode renderMode = config.RenderMode;
 
                 if (!CachedFontAssets.TryGetValue((fontInfo, renderMode), out TMP_FontAsset fontAsset))
                 {
@@ -435,7 +434,7 @@ namespace BeatSaberMarkupLanguage
             return tmpFont;
         }
 
-        internal record TMPFontCreationArgs(string FullName, int SamplingPointSize = 90, int AtlasPadding = 9, GlyphRenderMode RenderMode = GlyphRenderMode.SDFAA, GlyphRenderMode MonochromeRenderMode = GlyphRenderMode.SDFAA, int AtlasWidth = 1024, int AtlasHeight = 1024, float Scale = 0.85f);
+        internal record TMPFontCreationArgs(string FullName, int SamplingPointSize = 90, int AtlasPadding = 9, GlyphRenderMode RenderMode = GlyphRenderMode.SDFAA, int AtlasWidth = 1024, int AtlasHeight = 1024, float Scale = 0.85f);
 
         private record FontInfo(string Path, string FullName, string Subfamily);
     }

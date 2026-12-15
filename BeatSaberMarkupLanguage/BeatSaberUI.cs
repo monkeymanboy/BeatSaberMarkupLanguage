@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using BeatSaberMarkupLanguage.Animations;
+using BeatSaberMarkupLanguage.Harmony_Patches;
 using BGLib.Polyglot;
 using HMUI;
 using TMPro;
@@ -27,7 +29,6 @@ namespace BeatSaberMarkupLanguage
         private static readonly FontManager.TMPFontCreationArgs[] FontNamesToLoad =
         [
             new("Segoe UI"),
-            new("Segoe UI Emoji", RenderMode: GlyphRenderMode.COLOR),
             new("Segoe UI Symbol"),
             new("Segoe UI Historic"),
             new("Microsoft Sans Serif"),
@@ -42,6 +43,17 @@ namespace BeatSaberMarkupLanguage
             new("Nirmala UI"),
             new("Malgun Gothic"),
             new("SimSun"),
+        ];
+
+        private static readonly FontManager.TMPFontCreationArgs[] EmojiFonts =
+        [
+            new("Segoe UI Emoji", RenderMode: GlyphRenderMode.COLOR),
+        ];
+
+        [Obsolete]
+        private static readonly FontManager.TMPFontCreationArgs[] MonochromeEmojiFonts =
+        [
+            new("Segoe UI Emoji"),
         ];
 
         private static readonly string[] FontNamesToRemove = ["NotoSansJP-Medium SDF", "NotoSansKR-Medium SDF", "SourceHanSansCN-Bold-SDF-Common-1(2k)", "SourceHanSansCN-Bold-SDF-Common-2(2k)", "SourceHanSansCN-Bold-SDF-Uncommon(2k)"];
@@ -91,6 +103,7 @@ namespace BeatSaberMarkupLanguage
         /// <summary>
         /// Gets the main font used by the game for UI text.
         /// </summary>
+        [Obsolete("Set TMP_Text.emojiFallbackSupport = false on your text instead.")]
         public static TMP_FontAsset MonochromeTextFont { get; private set; }
 
         /// <summary>
@@ -108,6 +121,9 @@ namespace BeatSaberMarkupLanguage
         /// Usage on curved canvases may result in unexpected behavior.
         /// </remarks>
         public static Material MainFlatUIFontMaterial { get; private set; }
+
+        [Obsolete]
+        internal static List<TMP_Asset> MonochromeEmojiFallbackTextAssets { get; private set; } = [];
 
         /// <summary>
         /// Creates a ViewController of type T, and marks it to not be destroyed.
@@ -635,7 +651,8 @@ namespace BeatSaberMarkupLanguage
         {
             diContainer = container;
 
-            SetUpFontFallbacksAsync().ContinueWith((task) => Logger.Log.Error($"Failed to set up fallback fonts\n{task.Exception}"), TaskContinuationOptions.OnlyOnFaulted);
+            GetFonts();
+            SetUpFallbackFontsAsync().ContinueWith((task) => Logger.Log.Error($"Failed to set up fallback fonts\n{task.Exception}"), TaskContinuationOptions.OnlyOnFaulted);
         }
 
         internal static bool TryGetSoloButton(out Button soloButton)
@@ -720,7 +737,7 @@ namespace BeatSaberMarkupLanguage
             return str.EndsWith(".gif", StringComparison.OrdinalIgnoreCase) || str.EndsWith(".apng", StringComparison.OrdinalIgnoreCase);
         }
 
-        private static async Task SetUpFontFallbacksAsync()
+        private static void GetFonts()
         {
             if (!TryGetSoloButton(out Button soloButton))
             {
@@ -752,31 +769,45 @@ namespace BeatSaberMarkupLanguage
             MainFlatUIFontMaterial = new Material(MainUIFontMaterial);
             MainFlatUIFontMaterial.DisableKeyword("CURVED");
 
-            await FontManager.AsyncLoadSystemFonts();
+            RemoveFallbackFonts(MainTextFont);
 
-            Logger.Log.Debug("Setting up default font fallbacks");
-
+#pragma warning disable CS0612, CS0618
             if (MonochromeTextFont != null)
             {
                 Object.Destroy(MonochromeTextFont);
             }
 
             MonochromeTextFont = CopyFontAsset(MainTextFont, MainUIFontMaterial, $"{MainTextFont.name} Monochrome");
+            EmojiFallbackStylePatch.DisableColorEmoji(MonochromeTextFont);
 
-            ProcessFont(MainTextFont, false);
-            ProcessFont(MonochromeTextFont, true);
+            RemoveFallbackFonts(MonochromeTextFont);
+#pragma warning restore CS0612, CS0618
         }
 
-        private static void ProcessFont(TMP_FontAsset fontAsset, bool monochrome)
+        private static void RemoveFallbackFonts(TMP_FontAsset fontAsset)
         {
             // remove built-in fallback fonts to avoid inconsistencies between CJK characters
             fontAsset.fallbackFontAssets.RemoveAll((asset) => FontNamesToRemove.Contains(asset.name));
             fontAsset.fallbackFontAssetTable.RemoveAll((asset) => FontNamesToRemove.Contains(asset.name));
-            fontAsset.fallbackFontAssetTable.AddRange(FontManager.CreateFallbackFonts(FontNamesToLoad, monochrome));
+        }
 
-            // default bold spacing is rather  w i d e
-            // 2 seems to match the spacing of the MISS text in-game
-            fontAsset.boldSpacing = 2f;
+        private static async Task SetUpFallbackFontsAsync()
+        {
+            await FontManager.AsyncLoadSystemFonts();
+
+            TMP_Settings.enableEmojiSupport = true;
+            TMP_Settings.fallbackFontAssets.AddRange(FontManager.CreateFallbackFonts(FontNamesToLoad));
+            TMP_Settings.emojiFallbackTextAssets.AddRange(FontManager.CreateFallbackFonts(EmojiFonts));
+
+#pragma warning disable CS0612
+            MonochromeEmojiFallbackTextAssets.AddRange(FontManager.CreateFallbackFonts(MonochromeEmojiFonts));
+#pragma warning restore CS0612
+
+            // force update any text that has already rendered
+            foreach (TMP_Text text in Object.FindObjectsByType<TMP_Text>(FindObjectsSortMode.None))
+            {
+                text.SetAllDirty();
+            }
         }
 
         public struct ScaleOptions

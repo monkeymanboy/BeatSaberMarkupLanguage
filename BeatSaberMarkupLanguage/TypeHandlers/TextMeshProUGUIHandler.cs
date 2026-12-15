@@ -56,7 +56,8 @@ namespace BeatSaberMarkupLanguage.TypeHandlers
             { "lineSpacing", new Action<TextMeshProUGUI, string>((textMesh, value) => textMesh.lineSpacing = Parse.Float(value)) },
             { "lineSpacingAdjustment", new Action<TextMeshProUGUI, string>((textMesh, value) => textMesh.lineSpacingAdjustment = Parse.Float(value)) },
             { "paragraphSpacing", new Action<TextMeshProUGUI, string>((textMesh, value) => textMesh.paragraphSpacing = Parse.Float(value)) },
-            { "monochrome", new Action<TextMeshProUGUI, string>((textMesh, value) => textMesh.font = Parse.Bool(value) ? BeatSaberUI.MonochromeTextFont : BeatSaberUI.MainTextFont) },
+            { "monochrome", SetMonochrome },
+            { "emoji", new Action<TextMeshProUGUI, string>((textMesh, value) => textMesh.emojiFallbackSupport = Parse.Bool(value)) },
         };
 
         private static FontStyles SetStyle(FontStyles existing, FontStyles modifyStyle, string flag)
@@ -69,6 +70,15 @@ namespace BeatSaberMarkupLanguage.TypeHandlers
             {
                 return existing &= ~modifyStyle;
             }
+        }
+
+        private void SetMonochrome(TextMeshProUGUI textMesh, string value)
+        {
+            Logger.Log.Warn("The 'monochrome' attribute is deprecated. Use 'emoji' instead.");
+
+#pragma warning disable CS0618
+            textMesh.font = Parse.Bool(value) ? BeatSaberUI.MonochromeTextFont : BeatSaberUI.MainTextFont;
+#pragma warning restore CS0618
         }
     }
 }
