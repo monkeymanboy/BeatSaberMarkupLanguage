@@ -59,7 +59,6 @@ namespace BeatSaberMarkupLanguage
         private static readonly string[] FontNamesToRemove = ["NotoSansJP-Medium SDF", "NotoSansKR-Medium SDF", "SourceHanSansCN-Bold-SDF-Common-1(2k)", "SourceHanSansCN-Bold-SDF-Common-2(2k)", "SourceHanSansCN-Bold-SDF-Uncommon(2k)"];
 
         private static DiContainer diContainer;
-        private static BasicUIAudioManager basicUIAudioManager;
 
         public static DiContainer DiContainer
         {
@@ -84,15 +83,9 @@ namespace BeatSaberMarkupLanguage
 
         public static BasicUIAudioManager BasicUIAudioManager
         {
-            get
-            {
-                if (basicUIAudioManager == null)
-                {
-                    basicUIAudioManager = Object.FindAnyObjectByType<BasicUIAudioManager>();
-                }
-
-                return basicUIAudioManager;
-            }
+            [Obsolete("This only references the main menu's BasicUIAudioManager. Use the game's built-in Signals to trigger base game sounds.")]
+            get;
+            private set;
         }
 
         /// <summary>
@@ -124,6 +117,8 @@ namespace BeatSaberMarkupLanguage
 
         [Obsolete]
         internal static List<TMP_Asset> MonochromeEmojiFallbackTextAssets { get; private set; } = [];
+
+        internal static Signal UIButtonWasPressedSignal { get; private set; }
 
         /// <summary>
         /// Creates a ViewController of type T, and marks it to not be destroyed.
@@ -650,6 +645,9 @@ namespace BeatSaberMarkupLanguage
         internal static void Init(DiContainer container)
         {
             diContainer = container;
+
+            BasicUIAudioManager = Object.FindAnyObjectByType<BasicUIAudioManager>();
+            UIButtonWasPressedSignal = Resources.FindObjectsOfTypeAll<Signal>().Single(s => s.name == "UIButtonWasPressed");
 
             GetFonts();
             SetUpFallbackFontsAsync().ContinueWith((task) => Logger.Log.Error($"Failed to set up fallback fonts\n{task.Exception}"), TaskContinuationOptions.OnlyOnFaulted);

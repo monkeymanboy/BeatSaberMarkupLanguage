@@ -25,6 +25,9 @@ namespace BeatSaberMarkupLanguage.Tags
             clickableText.color = Color.white;
             clickableText.rectTransform.sizeDelta = new Vector2(90, 8);
 
+            SignalOnPointerClick signalOnPointerClick = gameObject.AddComponent<SignalOnPointerClick>();
+            signalOnPointerClick._inputFieldClickedSignal = BeatSaberUI.UIButtonWasPressedSignal;
+
             CreateLocalizableText(gameObject);
 
             gameObject.SetActive(true);

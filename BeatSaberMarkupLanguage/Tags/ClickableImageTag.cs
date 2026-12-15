@@ -21,6 +21,9 @@ namespace BeatSaberMarkupLanguage.Tags
             image.rectTransform.sizeDelta = new Vector2(20f, 20f);
             image.sprite = Utilities.ImageResources.BlankSprite;
 
+            SignalOnPointerClick signalOnPointerClick = gameObject.AddComponent<SignalOnPointerClick>();
+            signalOnPointerClick._inputFieldClickedSignal = BeatSaberUI.UIButtonWasPressedSignal;
+
             gameObject.AddComponent<LayoutElement>();
             return gameObject;
         }

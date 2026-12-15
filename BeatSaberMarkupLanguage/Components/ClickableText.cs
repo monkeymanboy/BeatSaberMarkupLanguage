@@ -51,7 +51,6 @@ namespace BeatSaberMarkupLanguage.Components
         {
             IsHighlighted = false;
             OnClickEvent?.Invoke(eventData);
-            BeatSaberUI.BasicUIAudioManager.HandleButtonClickEvent();
         }
 
         public void OnPointerEnter(PointerEventData eventData)

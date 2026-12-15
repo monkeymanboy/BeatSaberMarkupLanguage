@@ -35,6 +35,9 @@ namespace BeatSaberMarkupLanguage.Tags.Settings
             clickableText.color = Color.white;
             clickableText.rectTransform.sizeDelta = new Vector2(90, 8);
 
+            SignalOnPointerClick signalOnPointerClick = gameObj.AddComponent<SignalOnPointerClick>();
+            signalOnPointerClick._inputFieldClickedSignal = BeatSaberUI.UIButtonWasPressedSignal;
+
             LocalizedTextMeshProUGUI localizedText = CreateLocalizableText(gameObj);
 
             ViewController submenuController = BeatSaberUI.CreateViewController<ViewController>();

@@ -47,7 +47,7 @@
     <Reference Include="BGLib.UnityExtension" />
     <Reference Include="GameInit" />
     <Reference Include="GameplayCore" />
-    <Reference Include="HMLib" />
+    <Reference Include="HMLib" Publicize="True" />
     <Reference Include="HMUI" Publicize="True" />
     <Reference Include="IPA.Loader" />
     <Reference Include="Main" Publicize="True" />
