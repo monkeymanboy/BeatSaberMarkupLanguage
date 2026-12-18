@@ -43,6 +43,9 @@ namespace BeatSaberMarkupLanguage
             new("Nirmala UI"),
             new("Malgun Gothic"),
             new("SimSun"),
+
+            // Wine/Proton ship none of the Segoe fonts above; their Arial (Liberation Sans) covers common symbols such as arrows.
+            new("Arial"),
         ];
 
         private static readonly FontManager.TMPFontCreationArgs[] EmojiFonts =
