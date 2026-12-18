@@ -5,7 +5,7 @@ on:
     paths:
     - .github/workflows/build.yml
     - BeatSaberMarkupLanguage/**
-    - BeatSaberMarkupLanguage.sln
+    - BeatSaberMarkupLanguage.slnx
   pull_request:
 
 jobs:
@@ -23,16 +23,6 @@ jobs:
 
     - name: Add NuGet source
       run: dotnet nuget update source "nicoco007 GitHub Packages" --username ${{ github.actor }} --password ${{ secrets.GITHUB_TOKEN }} --store-password-in-clear-text
-
-    - name: Build Debug
-      id: build-debug
-      run: dotnet build ${{ github.workspace }}\BeatSaberMarkupLanguage\BeatSaberMarkupLanguage.csproj -c Debug
-
-    - name: Upload Debug
-      uses: actions/upload-artifact@v7
-      with:
-        name: ${{ steps.build-debug.outputs.artifact-name }}
-        path: ${{ steps.build-debug.outputs.artifact-path }}
 
     - name: Build Release
       id: build-release

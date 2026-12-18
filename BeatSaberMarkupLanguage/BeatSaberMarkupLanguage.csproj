@@ -125,10 +125,4 @@
       <OutputItemType>Analyzer</OutputItemType>
     </ProjectReference>
   </ItemGroup>
-
-  <Target Name="SetArtifactName" AfterTargets="ApplyBuildMetadata">
-    <PropertyGroup>
-      <ArtifactName>$(PackageId)-v$(Version)-$(Configuration.ToUpper())</ArtifactName>
-    </PropertyGroup>
-  </Target>
 </Project>
