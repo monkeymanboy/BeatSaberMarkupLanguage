@@ -1,8 +1,10 @@
 ﻿using System.Collections.Generic;
+using System.Linq;
 using BeatSaberMarkupLanguage.Components;
 using BeatSaberMarkupLanguage.Components.Settings;
 using BGLib.Polyglot;
 using HMUI;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -29,6 +31,32 @@ namespace BeatSaberMarkupLanguage.Tags.Settings
             SimpleTextDropdown dropdown = gameObject.GetComponentInChildren<SimpleTextDropdown>();
             dropdown.gameObject.SetActive(false);
             dropdown.name = "Dropdown";
+
+            TextMeshProUGUI dropdownText = dropdown._text;
+            dropdownText.overflowMode = TextOverflowModes.Ellipsis;
+            dropdownText.textWrappingMode = TextWrappingModes.NoWrap;
+            dropdownText.fontSizeMin = 2f;
+            dropdownText.fontSizeMax = dropdownText.fontSize;
+            dropdownText.enableAutoSizing = true;
+
+            RectTransform dropdownTextTransform = dropdownText.rectTransform;
+            dropdownTextTransform.anchorMin = Vector2.zero;
+            dropdownTextTransform.anchorMax = Vector2.one;
+            dropdownTextTransform.offsetMin = new Vector2(2, 0);
+            dropdownTextTransform.offsetMax = new Vector2(-5, 0);
+
+            foreach (TableView.CellsGroup group in dropdown._tableView._preallocatedCells)
+            {
+                foreach (SimpleTextTableCell cell in group.cells.Cast<SimpleTextTableCell>())
+                {
+                    TextMeshProUGUI cellText = cell._text;
+                    cellText.overflowMode = TextOverflowModes.Ellipsis;
+                    cellText.textWrappingMode = TextWrappingModes.NoWrap;
+                    cellText.fontSizeMin = 2f;
+                    cellText.fontSizeMax = dropdownText.fontSize;
+                    cellText.enableAutoSizing = true;
+                }
+            }
 
             GameObject labelObject = gameObject.transform.Find("Label").gameObject;
             LocalizedTextMeshProUGUI localizedText = ConfigureLocalizedText(labelObject);
